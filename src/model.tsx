@@ -15,7 +15,13 @@ function reminder(item:Item){
  const uid=crypto.randomUUID()+"@expiryvault";
  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Expiry Vault//Reminders//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+date(item.expiry),"DTEND;VALUE=DATE:"+date(daysFrom(item.expiry,1)),"SUMMARY:"+cal(item.name+" expires"),"DESCRIPTION:"+cal(item.category)];
  for(const delay of [7,1])lines.push("BEGIN:VALARM","TRIGGER:-P"+delay+"D","ACTION:DISPLAY","DESCRIPTION:"+cal(item.name+" expires soon"),"END:VALARM");
- lines.push("END:VEVENT","END:VCALENDAR");return lines.join("\r\n")+"\r\n";
+  lines.push("END:VEVENT","END:VCALENDAR");
+ const encoder=new TextEncoder();
+ return lines.map(line=>{
+  let result="",bytes=0;
+  for(const point of line){const length=encoder.encode(point).length;if(bytes+length>75){result+="\r\n ";bytes=1;}result+=point;bytes+=length;}
+  return result;
+ }).join("\r\n")+"\r\n";
 }
 export const model:Model={initial:{items:"[]",name:"",category:"Gadget Warranty",purchase:dayKey(),expiry:daysFrom(dayKey(),30),cost:"0",note:"",selected:"1"},autoSave:true,
  fields:[{key:"name",label:"Item",maxLength:140},{key:"category",label:"Category",kind:"select",options:choices(categories)},{key:"purchase",label:"Purchase date"},{key:"expiry",label:"Expiry date"},{key:"cost",label:"Renewal amount per year (INR)",kind:"number"},{key:"note",label:"Serial or policy note",maxLength:300},{key:"selected",label:"Item row for calendar or removal",kind:"number",min:1,max:400}],
