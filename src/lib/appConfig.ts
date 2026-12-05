@@ -9,10 +9,11 @@ export const themes = {
 export type Theme = keyof typeof themes;
 
 export const APP_CONFIG = {
-  APP_ID: "starter",
-  APP_SLUG: "focus-planner",
-  APP_NAME: "Focus Planner",
-  APP_SHORT_NAME: "Focus",
-  APP_TAGLINE: "Plan your focus time and breaks in one place.",
+  APP_ID: "87",
+  APP_SLUG: "expiryvault",
+  APP_NAME: "Warranty & Expiry Vault",
+  APP_SHORT_NAME: "ExpiryVault",
+  APP_TAGLINE: "Track gadget warranties, vehicle insurance/PUC, domains, and SaaS renewals offline with .ics calendar alerts.",
+  CATEGORY: "utilities",
   DEFAULT_THEME: "paper-light" as Theme,
 };

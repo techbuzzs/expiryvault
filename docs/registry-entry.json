@@ -1,0 +1,21 @@
+{
+  "id": "87",
+  "slug": "expiryvault",
+  "name": "Warranty & Expiry Vault",
+  "tagline": "Track gadget warranties, vehicle insurance/PUC, domains, and SaaS renewals offline with .ics calendar alerts.",
+  "category": "utilities",
+  "status": "incubating",
+  "hosting": "github-pages",
+  "primaryUrl": "https://expiryvault.004044.xyz",
+  "secondaryUrl": "https://expiryvault.004044.xyz",
+  "related": [
+    "86",
+    "59",
+    "84"
+  ],
+  "tags": [
+    "web",
+    "pwa",
+    "android"
+  ]
+}
